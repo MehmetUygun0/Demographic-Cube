@@ -1,0 +1,39 @@
+# Production Docker Compose yapÄ±landÄ±rmasÄ±:
+# - Backend ASPNETCORE_ENVIRONMENT=Production ile Ã§alÄ±ÅŸÄ±r (OpenAPI kapalÄ±dÄ±r ve 500 hatalarÄ±nda exception mesajÄ± sÄ±zdÄ±rÄ±lmaz).
+# - API anahtarlarÄ±, CORS (FRONTEND_URL) ve veritabanÄ± baÄŸlantÄ± dizesi (ConnectionStrings__DefaultConnection)
+#   doÄŸrudan `./backend/.env` ve `./frontend/.env.local` dosyalarÄ±ndan okunur.
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: demographic-cube-backend
+    ports:
+      - "5208:8080"
+    env_file:
+      - ./backend/.env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      # Frontend BFF container'Ä±ndan gelen X-Forwarded-For baÅŸlÄ±ÄŸÄ±nÄ± gÃ¼venli biÃ§imde kabul etmek iÃ§in Docker Ã¶zel aÄŸlarÄ±:
+      - ForwardedHeaders__KnownNetworks=172.16.0.0/12,10.0.0.0/8,192.168.0.0/16
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5208}
+    container_name: demographic-cube-frontend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./frontend/.env.local
+    environment:
+      - BACKEND_API_URL=http://backend:8080
+    depends_on:
+      - backend
+    restart: unless-stopped

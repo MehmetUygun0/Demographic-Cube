@@ -1,7 +1,7 @@
 # Sistem Mimarisi ve Tasarım
 
 ## Sistem Mimarisi
-Sistem, Clean Architecture yaklaşımıyla katmanlı olarak tasarlanmıştır. Kullanıcıdan gelen Türkçe soru önce doğrulanır, ardından yapay zeka yardımıyla uygun veri küpü bulunur, sorgu üretilir, güvenlik denetiminden geçer ve veritabanında çalıştırılır.
+Sistem, katmanlı mimari yaklaşımıyla tasarlanmıştır. Kullanıcıdan gelen Türkçe soru önce doğrulanır, ardından yapay zeka yardımıyla uygun veri küpü bulunur, sorgu üretilir, güvenlik denetiminden geçer ve veritabanında çalıştırılır.
 
 ```mermaid
 graph LR
@@ -62,7 +62,7 @@ erDiagram
 
 ## Mimari Kararlar (ADR)
 
-### ADR-01: Katmanlı Mimari (Clean Architecture) ve .NET 11 Seçimi
+### ADR-01: Katmanlı Mimari ve .NET 11 Seçimi
 - **Bağlam:** Proje birden fazla geliştirici tarafından paralel olarak geliştirilmektedir (Domain, Application, Infrastructure, Api).
 - **Karar:** Backend tarafı 4 ayrı projeye (`Domain`, `Application`, `Infrastructure`, `Api`) bölünmüştür.
 - **Gerekçe:** Arayüzler (`Application/Interfaces`) ile somut uygulamalar (`Infrastructure`) ayrıldığı için ekip üyeleri birbirini engellemeden çalışabilmekte ve servisler kolayca mock'lanarak test edilebilmektedir.

@@ -15,7 +15,7 @@ graph LR
 ```
 
 ## Veritabanı Şeması (ERD)
-`TrCube` veritabanı salt-okunur olarak kullanılır ve **13 tablo** (2 boyut tablosu, 1 ana olgu tablosu, 10 önceden özetlenmiş küp tablosu) ile **4 görünüm (view)** içerir.
+`TrCube` veritabanı, MSSQL üzerinde önceden özetlenmiş küp tablolarıyla kurulmuş salt-okunur bir **ROLAP (Relational OLAP)** yapısıdır ve **13 tablo** (2 boyut tablosu, 1 ana olgu tablosu, 10 önceden özetlenmiş küp tablosu) ile **4 görünüm (view)** içerir.
 
 ```mermaid
 erDiagram

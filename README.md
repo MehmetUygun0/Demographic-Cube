@@ -1,7 +1,7 @@
 # Demographic Cube
 
 ## Proje Özeti
-**Demographic Cube**, Türkiye demografik veri küpleri (MSSQL) üzerinde doğal dilde (Türkçe) soru sorarak otomatik sorgu üreten ve sonuçları görselleştiren yapay zeka destekli bir veri analizi uygulamasıdır. Backend tarafı **.NET 11**, frontend tarafı **Next.js** ile geliştirilmektedir.
+**Demographic Cube**, MSSQL üzerinde önceden özetlenmiş küp tablolarıyla kurulmuş salt-okunur **ROLAP (Relational OLAP)** demografik veri yapısı üzerinde doğal dilde (Türkçe) soru sorarak otomatik sorgu üreten ve sonuçları görselleştiren yapay zeka destekli bir veri analizi uygulamasıdır. Backend tarafı **.NET 11**, frontend tarafı **Next.js** ile geliştirilmektedir.
 
 ## Canlı Erişim
 - **Canlı Uygulama:** *(Canlıya alındıktan sonra eklenecektir)*

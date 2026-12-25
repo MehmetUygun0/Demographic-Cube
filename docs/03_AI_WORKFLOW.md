@@ -2,7 +2,7 @@
 
 ## Kullanılan YZ Araçları
 - **Antigravity / Gemini:** Proje iskeletinin hazırlanması, GitHub repo ve kural (ruleset) kurulumu, birim testlerinin yazılması, derleme/test doğrulaması ve dokümantasyon oluşturma.
-- **Cursor / GitHub Copilot:** Katmanlı backend kodlarının (Api, Application, Domain, Infrastructure) yazılması ve düzenlenmesi.
+- **Codex :** Frontend kodlarının yazılması ve düzenlenmesi.
 
 ## Başarılı Prompt Örnekleri
 1. **Repo ve Kısıtlama Kurulumu:** *"GitHub CLI ile yeni repo oluştur, önceki repodaki MainRule kısıtlamalarını birebir uygula ve geliştirme dalında klasörleri parça parça commitle."*  

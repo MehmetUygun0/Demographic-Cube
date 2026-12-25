@@ -5,29 +5,30 @@ Sistem, katmanlı mimari yaklaşımıyla tasarlanmıştır. Kullanıcıdan gelen
 
 ```mermaid
 graph LR
-    User[Tarayıcı / Next.js Frontend] --> API[DemographicCube.Api]
+    User["Tarayıcı / Next.js Frontend"] --> API[DemographicCube.Api]
     API --> App[DemographicCube.Application]
     App --> Domain[DemographicCube.Domain]
     App --> Infra[DemographicCube.Infrastructure]
     Infra --> OpenAI[OpenAI Responses API]
-    Infra --> Roslyn[QueryAuditing & Roslyn Executor]
+    Infra --> Roslyn["QueryAuditing ve Roslyn Executor"]
     Roslyn --> DB[(MSSQL - TrCube)]
 ```
 
 ## Veritabanı Şeması (ERD)
-Veritabanı, merkezi boyut tabloları (`DimCity`, `DimDate`), ana olgu tablosu (`FactPopulation`) ve önceden özetlenmiş demografik küp/görünüm tablolarından oluşur.
+`TrCube` veritabanı salt-okunur olarak kullanılır ve **13 tablo** (2 boyut tablosu, 1 ana olgu tablosu, 10 önceden özetlenmiş küp tablosu) ile **4 görünüm (view)** içerir.
 
 ```mermaid
 erDiagram
     DimCity {
         smallint CityKey PK
-        string CityName
+        string CityName UK
     }
     DimDate {
         int DateKey PK
+        date FullDate
         smallint Year
         tinyint Month
-        tinyint Day
+        string Season
     }
     FactPopulation {
         int BirthDateKey FK
@@ -35,24 +36,100 @@ erDiagram
         smallint HomelandCityKey FK
         smallint AddressCityKey FK
         string Gender
+        string MartialStatus
         boolean IsAlive
+        decimal CurrentAgeYears
     }
-    CubeCityAgeSummary {
-        smallint CityKey FK
-        decimal AvgAge
-        int TotalPopulation
+    Cube_BirthDeathMonthly {
+        smallint EventYear
+        tinyint EventMonth
+        string Season
+        string Gender
+        bigint BirthCount
+        bigint DeathCount
     }
-    CubeMigrationMatrix {
-        smallint HomelandCityKey FK
-        smallint AddressCityKey FK
-        int PersonCount
+    Cube_BirthdayDayOfYear {
+        tinyint BirthMonth
+        tinyint BirthDay
+        bigint TotalBornCount
+        int AliveCount
+        int DeceasedCount
+    }
+    Cube_CityAgeSummary {
+        string AddressCity
+        string Gender
+        bigint AliveCount
+        decimal AvgAgeYears
+    }
+    Cube_CityMigrationSummary {
+        string Scope
+        string CityName
+        bigint TotalHomelandCount
+        bigint TotalResidentCount
+        bigint NetMigration
+    }
+    Cube_FertilityByYearCity {
+        string YearType
+        smallint CohortYear
+        string CityName
+        bigint MotherCount
+        decimal AvgChildrenPerMother
+    }
+    Cube_LifeExpectancy {
+        smallint DeathYear
+        string HomelandCity
+        string Gender
+        bigint DeceasedCount
+        decimal AvgLifespanYears
+    }
+    Cube_MigrationMatrix {
+        string HomelandCity
+        string AddressCity
+        boolean IsSameCity
+        bigint TotalCount
+        int AliveCount
+    }
+    Cube_NameTrendsByYear {
+        smallint BirthYear
+        string FirstName
+        string Gender
+        bigint PersonCount
+    }
+    Cube_NameTrendsByYearCity {
+        string CityType
+        string CityName
+        smallint BirthYear
+        string FirstName
+        string Gender
+        bigint PersonCount
+    }
+    Cube_ParentAgeByYear {
+        int BirthYear
+        bigint MotherSampleCount
+        decimal AvgMotherAgeAtBirth
+        bigint FatherSampleCount
+        decimal AvgFatherAgeAtBirth
     }
 
     DimCity ||--o{ FactPopulation : "kütük/ikamet"
     DimDate ||--o{ FactPopulation : "doğum/ölüm"
-    DimCity ||--o{ CubeCityAgeSummary : "özetler"
-    DimCity ||--o{ CubeMigrationMatrix : "göç ilişkisi"
+    DimCity ||--o{ Cube_CityAgeSummary : "il bazlı yaş özeti"
+    DimCity ||--o{ Cube_CityMigrationSummary : "il göç özeti"
+    DimCity ||--o{ Cube_FertilityByYearCity : "il doğurganlık"
+    DimCity ||--o{ Cube_LifeExpectancy : "il yaşam süresi"
+    DimCity ||--o{ Cube_MigrationMatrix : "göç matrisi"
+    DimCity ||--o{ Cube_NameTrendsByYearCity : "il isim trendi"
+    DimDate ||--o{ Cube_BirthDeathMonthly : "aylık doğum/ölüm"
+    DimDate ||--o{ Cube_BirthdayDayOfYear : "yılın günü"
+    DimDate ||--o{ Cube_NameTrendsByYear : "yıllık isim trendi"
+    DimDate ||--o{ Cube_ParentAgeByYear : "yıllık ebeveyn yaşı"
 ```
+
+### Görünümler (Views — 4 Adet)
+- `vw_CityAgeOverall` — İl bazında genel yaş ortalaması ve yaş grubu dağılımı
+- `vw_LifeExpectancySummary` — Cinsiyete göre ortalama yaşam süresi özeti
+- `vw_PeakBirthDeathSeasons` — Mevsim ve aylara göre doğum/ölüm yoğunluğu
+- `vw_TopNamesByYear` — Yıllara göre en popüler isim sıralaması
 
 ## API Özeti
 - `GET /api/health` — Veritabanı bağlantısı ve AI anahtarı durumunu döner (`200 OK` veya `503 Service Unavailable`).

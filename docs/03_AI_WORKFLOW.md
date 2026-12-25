@@ -14,6 +14,6 @@
 1. **Vaka 1 — `appsettings.json` İçinde Kalan API Anahtarı:**
    - **Sorun:** İlk yapılandırma dosyaları pushlanırken `backend/src/DemographicCube.Api/appsettings.json` içinde eski bir OpenAI API anahtarı unutulmuştu ve GitHub Push Protection push işlemini engelledi.
    - **Müdahale:** Anahtar dosyadan tamamen silindi, commit geçmişi temizlenerek yeniden oluşturuldu ve güvenli şekilde pushlandı.
-2. **Vaka 2 — Proje Adı ve Namespace Uyumu:**
-   - **Sorun:** Proje klasör ve `.csproj` adları `DemographicCube` olarak güncellenirken mevcut C# dosyalarındaki `DemographCube.*` namespace'leriyle uyumsuzluk riski oluştu.
-   - **Müdahale:** Ekip içindeki dosyaların namespace tutarlılığı kontrol edilip test dosyaları buna göre hizalandı; ardından `dotnet build` ve `dotnet test` ile 0 hata doğrulandı.
+2. **Vaka 2 — Üretilen Sorgularda Basit Metin Kontrolünün Yetersiz Kalması:**
+   - **Sorun:** İlk aşamada yapay zekanın ürettiği sorguların güvenliği yalnızca temel metin/anahtar kelime kontrolleriyle yapılıyordu; bu yaklaşım farklı C# yazım biçimleriyle veya beklenmeyen metod çağrılarıyla aşılma riski taşıyordu.
+   - **Müdahale:** Basit metin kontrolü kaldırılarak `QueryAuditingService` içinde **Roslyn sözdizimi ağacı (AST)** tabanlı denetime geçildi. Artık yalnızca izin verilen salt-okunur `_context` küp sorguları ve güvenli LINQ metodları kabul ediliyor; `SaveChangesAsync`, dosya/sistem çağrıları veya izinsiz sözdizimleri doğrudan engelleniyor.

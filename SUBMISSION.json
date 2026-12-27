@@ -1,0 +1,55 @@
+{
+  "project_name": "Demographic Cube - Doğal Dilde Türkçe Demografik Veri Analizi ve Görselleştirme Sistemi",
+  "live_url": "https://demograph-cube.duckdns.org/",
+  "health_endpoint": "https://demograph-cube.duckdns.org/api/health",
+  "repo_url": "https://github.com/MehmetUygun0/Demographic-Cube",
+  "ci_run_url": "https://github.com/MehmetUygun0/Demographic-Cube/actions/runs/52142401804",
+  "demo_video_url": "https://youtu.be/thxYszjJUoo",
+  "demo_timestamps": {
+    "live_product_walkthrough": "00:00",
+    "core_logic_and_error_case": "00:10",
+    "ci_cd_and_ai_workflow": "01:30"
+  },
+  "tech_stack": [
+    ".NET 11",
+    "ASP.NET Core Web API",
+    "Entity Framework Core",
+    "MSSQL",
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "xUnit",
+    "Docker",
+    "GitHub Actions"
+  ],
+  "ai_tools_used": [
+    "Antigravity / Gemini",
+    "Codex"
+  ],
+  "team_members": [
+    {
+      "name": "Mehmet Uygun",
+      "student_id": "242804009",
+      "github_username": "MehmetUygun0",
+      "role": "Veritabanı Veri Ambarı (ROLAP) ve Genel Mimari"
+    },
+    {
+      "name": "Ahmet Alperen Aydoğdu",
+      "student_id": "242804012",
+      "github_username": "MoonBorn0",
+      "role": "Backend API (Controller, SSE Akışı, Middleware ve Hata Yönetimi)"
+    },
+    {
+      "name": "Furkan Korkmaz",
+      "student_id": "2528002008",
+      "github_username": "furkankorkmaz35",
+      "role": "Backend Application Katmanı (Servisler, DTO, Arayüzler ve Doğrulama)"
+    },
+    {
+      "name": "Oğuz Han Uyar",
+      "student_id": "242802016",
+      "github_username": "theOguz16",
+      "role": "Frontend (Next.js Arayüz ve Görselleştirme)"
+    }
+  ]
+}
